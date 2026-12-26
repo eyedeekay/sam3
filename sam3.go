@@ -119,7 +119,7 @@ func (sam *SAM) Keys() (k *i2pkeys.I2PKeys) {
 	// TODO: copy them?
 	log.Debug("Retrieving SAM keys")
 	k = &sam.SAMEmit.I2PConfig.DestinationKeys
-	return
+	return k
 }
 
 // read public/private keys from an io.Reader
@@ -132,7 +132,7 @@ func (sam *SAM) ReadKeys(r io.Reader) (err error) {
 		sam.SAMEmit.I2PConfig.DestinationKeys = keys
 	}
 	log.WithError(err).Error("Failed to load keys")
-	return
+	return err
 }
 
 // if keyfile fname does not exist
@@ -180,7 +180,7 @@ func (sam *SAM) EnsureKeyfile(fname string) (keys i2pkeys.I2PKeys, err error) {
 	if err != nil {
 		log.WithError(err).Error("Failed to ensure keyfile")
 	}
-	return
+	return keys, err
 }
 
 // Creates the I2P-equivalent of an IP address, that is unique and only the one

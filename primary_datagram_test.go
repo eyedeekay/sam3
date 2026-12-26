@@ -40,7 +40,7 @@ func Test_PrimaryDatagramServerClient(t *testing.T) {
 	}
 	defer ds.Close()
 	c, w := make(chan bool), make(chan bool)
-	go func(c, w chan (bool)) {
+	go func(c, w chan bool) {
 		sam2, err := NewSAM(yoursam)
 		if err != nil {
 			c <- false

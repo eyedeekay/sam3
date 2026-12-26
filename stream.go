@@ -233,7 +233,7 @@ func (s *StreamSession) Dial(n, addr string) (c net.Conn, err error) {
 		}
 	}
 	log.WithError(err).Error("Dial failed")
-	return
+	return c, err
 }
 
 // Dials to an I2P destination and returns a SAMConn, which implements a net.Conn.

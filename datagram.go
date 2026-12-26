@@ -348,7 +348,7 @@ func (s *DatagramSession) Lookup(name string) (a net.Addr, err error) {
 		a, err = sam.Lookup(name)
 	}
 	log.WithField("address", a).Debug("Lookup successful")
-	return
+	return a, err
 }
 
 // Sets read and write deadlines for the DatagramSession. Implements

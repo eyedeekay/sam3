@@ -88,7 +88,7 @@ func Test_StreamingServerClient(t *testing.T) {
 		return
 	}
 	c, w := make(chan bool), make(chan bool)
-	go func(c, w chan (bool)) {
+	go func(c, w chan bool) {
 		if !(<-w) {
 			return
 		}

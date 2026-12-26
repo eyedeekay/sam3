@@ -186,7 +186,7 @@ func (s *PrimarySession) Lookup(name string) (a net.Addr, err error) {
 		a, err = sam.Lookup(name)
 	}
 	log.WithError(err).Error("Lookup failed")
-	return
+	return a, err
 }
 
 func (sam *PrimarySession) Resolve(network, addr string) (net.Addr, error) {
